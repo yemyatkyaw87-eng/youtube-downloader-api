@@ -5,18 +5,38 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-app.post('/download', (req, res) => {
-  const { url } = req.body;
+// Root route - for testing
+app.get('/', (req, res) => {
+  res.json({ message: 'YouTube Downloader API is working!' });
+});
+
+// Download route - GET method
+app.get('/download', (req, res) => {
+  const { url } = req.query;
   
-  // Simple response for now - we'll add real YouTube download later
   res.json({
     success: true,
-    message: "YouTube download API is working!",
+    message: "YouTube download request received!",
     videoUrl: url,
-    downloadLink: "https://example.com/video.mp4"
+    downloadLink: `https://example.com/download?video=${encodeURIComponent(url)}`,
+    status: "processing"
   });
 });
 
-app.listen(3000, () => {
-  console.log('YouTube Downloader API running on port 3000');
+// Download route - POST method
+app.post('/download', (req, res) => {
+  const { url } = req.body;
+  
+  res.json({
+    success: true,
+    message: "YouTube download request received!",
+    videoUrl: url,
+    downloadLink: `https://example.com/download?video=${encodeURIComponent(url)}`,
+    status: "processing"
+  });
+});
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
 });
